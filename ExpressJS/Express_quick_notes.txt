@@ -1,0 +1,86 @@
+1. 
+
+~ Install express - npm i express
+~ app.get :-> means that it is listen a get request on given path. 
+~ app.post : -> means it listen a post request on given ppath.
+~ res.send() : this is used to send response back to user after it if there is any response it will not send.
+~ 
+
+****------------- 1  Ends Here   -------------****
+
+2.
+
+~ Middleware : functions that have access to request, response cycle and next middleware which is used to perform some action on request like login, authenticate verify. 
+               Middleware are type of : 1.) Application level  :-  app.use() or app.get('path_here', (req, res, next)=>{...} or  app.get('path_here', middleware1, middleware2, (req, res)=>{...}));
+                                        2.) Router level  :- 
+                                        3.) Error handling  :-  Error-handling middleware always takes four arguments. app.use((err, req, res, next)=>);
+                                        4.) Built in middleware  :-  express.static(), express.json() & express.urlencoded();  Use it like app.use(express.urlencoded());
+                                        5.) Third party middlware   :-  Most famous cookie-parser. First, npm i cookie-parser, require and then use app.use(cookieParser());
+
+~ app.use() or app.get('path', (req, res, next)=>{...}) : Here we see that both are act as middleware but the differenc is that app.use is a general method which is used to run on all http method where as in 
+                                                            app.get method we simply perform a specific task on specific path.
+
+~ next() : It passes the request to the next function. If we don't use it stuck in the same middleware and does not go to next method, midddleware etc.
+
+****------------- 2  Ends Here   -------------****
+
+3. 
+
+Type of HTTP request methods: 1.) GET :  app.get() When we want a data from the server. By default browser use GET.
+                              2.) POST : app.post()  when we send data to the server. Like form, and the data is sent in req.body.
+                              3.) PUT :  app.put() replace the entire data resource.
+                              4.) PATCH : app.patch()  updates only the specific part of data.
+                              5.) DELETE :  app.delete() delete the data.
+
+~ Postman app : It is a powerful api tool for building, testing and managing API, simplifying sending request, testing and server interaction.
+
+
+****------------- 3  Ends Here   -------------****
+
+4.
+
+~ JSON data : when we pass json data in request body we need to parse it if not then it gives undefined so use a middleware : app.use(express.json());
+~ fs module : file system module provides a set of methods to interact with file system on our computer.
+
+~ Request structure: The request majorly contains three parts: url,  header and body.
+                     1.) In req.url : it conatins path, params( variable embedded direct /:id ), query (/user?name=hi) and method.        
+                     2.) In req.headers: This section contain metadata about the request. 
+                     3.) In req.body :  In this section payload the actual data is transferred from client to server. like json, form data, files (images).
+
+
+****------------- 4  Ends Here   -------------****
+
+5. 
+
+~ OS(Operating System) module : is a built in module in node js which provides operating related utility methods.
+                                It is used to track the user info like which coming from mac, linux, window.
+              1.) os.type() :- returns the OS name  (linux, Windows_NT);
+              2.) os.platform() :- return the os platform.
+              3.) os.arch():- tells the operating system architecture.
+              4.) os.hostname():- tells the host name of the os.
+              5.) os.release() :- tells the os relase version.
+              6.) os.uptime :- tells the time of machine continusoly working in seconds.
+              7.) os.userInfo() :- return the current user info.
+              8.) os.totalmem() :- return the total amount of memory in bytes about RAM.
+              9.) os.freemem() :- return the amount of free system memory in bytes about RAM. Divide 2 time by 1024 to get in MB.
+
+~ fs module :  stands for File System provides a method to interact with our file system in computer. Used for read, write and append text in file.
+             Note: The fs module offers most of the its functions in three forms : Async (callback), Sync (blocking) and promise. 
+             Most used methods/operations:
+             1.) fs.writeFileSync("file-name.txt", data) : return undefined on success.
+             2.) fs.writeFile("file-name.txt", data, (error, result)=>{...})
+             3.) fs.readFileSync("path", "encoding") :- return the text in it.
+             4.) fs.readFile("path", "encoding", (error, result)=>{...})
+             5.) fs.appendFileSync("file_name.txt", data) :- reutrn undefined on success.
+             6.) fs.appendFile("fileName", data, (err, result)=>{...})
+             7.) fs.mkdirSync(path);
+             8.) fs.mkdir(path, (err)=>{...})
+             9.) fs.unlinkSync(path) :- unlink means delete a file.
+             10.) fs.unlink(path, (err)=>{...})
+
+
+****------------- 5  Ends Here   -------------****
+
+Module notes in the folder.....
+
+****------------- 6  Ends Here   -------------****

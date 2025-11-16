@@ -1,0 +1,48 @@
+What is File Structure like MVC ?
+MVC stands for model view and controller, which is used by the developers to make code cleaner, understandable and easy to debug.
+Just like people can't live in toxic realtionship, similarlly it is impossible to run a code smoothly in toxic enviroment where the 
+total code is messed up. Like in a single js file we connect to db, api end points, function, and create server etc.
+File Structure is like arrange the books in shelf. 
+
+Given below is the Structure or steps :
+1.) npm init : create a package.json file.
+2.) Now install the packages which is need.
+        - npm i express : a web framework written in js and run on Node.js
+                            -> require, then express().
+
+        - npm i mongoose : it is a popular ODM (Object Data Modeling) library for MongoDb and Node.js to simplifies database interaction. 
+        - npm i dotenv : Dotenv is zero dependency module that load enviroment variables from .env file. It allows to keep our senstive info(password, link) from codebase to leak.
+                            -> In index.js file:>    
+                                -> const dotenv= require('dotenv'); 
+                                -> dotenv.config();
+
+        - npm i cors :  Cross origin resource sharing important to connect frontend and backend connection.
+                            -> In index.js file:>    
+                                -> const cors= require('cors'); 
+                                -> app.use(cors());
+
+        - npm i body-parser : It is a middleware for Node.js that parse incoming request bodies and make them available in as objects in the req.body property.
+                            -> In index.js file:>    
+                                -> const bodyParser= require('body-parser'); 
+                                -> app.use(bodyParser.urlencoded({extended: true}));   //parser the url encode payload data.
+
+        .) Dev dependency
+        - npm i --save-dev nodemon : automatic restart server
+
+        .)Quick Copy & Paste : npm i express mongoose dotenv cors
+
+3.) Now install packages as per need
+4.)  Typicall Structure: 
+
+├── node_modules/
+├── .env                  # Configuration
+├── package.json          # Manifest
+├── README.md             # Documentation
+├── src/                  # ALL application source code lives here
+│   ├── config/           # Application-specific config values dbConnect
+│   ├── controllers/      # Request logic
+│   ├── models/           # Database schemas
+│   ├── middleware/       # Shared functions (auth, validation)
+│   ├── routes/           # Endpoint definitions
+│   ├── services/         # email, twillo, payment
+│   └── index.js          # Main entry file (starts the server)    

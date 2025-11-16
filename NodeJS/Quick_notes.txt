@@ -1,0 +1,81 @@
+1. Here is the NPM commands quick learn :
+
+npm init  :  to initialize package.json npm
+npm list : to list all local npm packages
+npm list -g : to list all global npm packages
+npm version : to check npm version
+npm [scriptTag]  or  npm run [scriptTag] : to run package.json scripts like 'start' or 'stop' 
+npm install [package name] or npm i [package name] : to install packages locally
+npm install -g [package name] or npm i -g [package name]  : to install package globally
+npm uninstall [package name] : to uninstall packages locally
+npm uninstall -g [package name] : to uninstall packages globally
+npm update [package name] :  to update local npm package to its latest version.
+npm update -g [package name] :  to update global npm package to its latest version.
+npm install npm@latest -g : To update npm to its latest version globally.
+npm publish : to publish an npm package to the npm registry.
+
+npm install [package name] --save-dev : install local npm package in devDependencies
+npm install -g [package name] --save-dev : install global npm package in devDependencies
+npm i -D 'depended_PackegeName'  :  to make dependencies package to devDependencies package.
+
+---------------
+
+
+
+
+2. Methods to Send Responses : 
+
+res.end()  -> It is low-level method. It signals to the server that all of the response headers and body have been sent, and the connection should be considered complete.
+            The res.end() method is used to signal that all headers and the body have been sent, and that the server should close the connection to the client for this specific request.
+            Any response after it terminate. But console.log - print.
+
+res.send() -> This is a versatile, high-level method for sending responses. It intelligently handles different types of inputs (strings, objects, arrays, buffers) and automatically sets the appropriate Content-Type header.
+              If pass string it contentType set to text/html type or any array/ objects it automatically stringifies it using JSON.stringify() and sets Content-Type to application/json.
+                Eg.: res.send('<h1>Hello Client!</h1>');
+                     res.send({ status: 'ok', message: 'Data Sent Succesfully'});
+
+res.json() -> This method is specifically designed to send a json response. It ensures that the client receives the data in correct format which is generally json.
+                Ex: const userData = { id: 1, name: "Alice"};
+                        res.json(userData);   //here data go back in response in json  format.
+
+process.exit() -> it is used to stops event loop (execution stop immediately ) and server close. It takes two optional argument process.exit(0) (for sucess) & 1 for failure
+
+
+dotenv  :  It helps use to safe secure of data files, passsword and other things. Why use : Security, Configuration and Portability & Convenience and Ease of Access.
+           It allows you to keep configuration settings separate from your code.
+
+******------------------------ Chapter Notes End Here --------------------------------*****
+
+
+
+3. Input and redirect : in this file  we take a input from user and redirect the user to other page.
+
+~ action="/submit_details"  -> In this after submit we redirect it to submit_details page.
+~ method    -> is like which method is use. It is GET, POST, PUT & PATCH...
+
+~ Example of a 301 Permanent Redirect in NodeJS (In express use res.redirect("link")) 
+res.writeHead(301, {
+  'Location': '/'
+});          -> In this 301 is a status code we can change it according to out need and in location we can add the link/redirect link in which we want to 
+                  redirect user.
+
+~ req.on() is used to bind an event to the object. It is used specific stages of the incoming request data streams. Common events: data, end, error.
+          1.) req.on('data', (chunk)=>{...});  This event is emitted when a piece of code of the req body (by client: payload, file , data) has arrived and ready to process.
+          2.) req.on('end', ()=>{...});        This event is emitted once the entire request body has been received and the client has finished sending data.
+          3.) req.on('error', ()=>{...});      This event is emitted if an error occurs while processing the request stream. 
+
+~ Grab the data from form : When we use the POST method, you attach the data in the request body, and the server must parse (decode) the body to correctly access and use that data.
+                            Steps to grab data: 
+                            1) Create a empty array and a variable using let to store data.
+                            2) Use req.on('data', chunk =>{...}) function to get the data and push/add in array.
+                            3) Use req.on('end', ()=>{ fullbody = Buffer.concat(empty_array_name_here).toString() }); So when the data send is end it make data complete normal/human readable form.
+                            4) Now we have to decode the coming data. const params = new URLSearchParams(reqBody);
+                            5) Now we have  to store in our object --> reqBodyObject = Object.fromEntries(params);   another way in code present.
+
+
+~ fs module :-> The Node.js File System module (fs) provides a comprehensive set of methods for working with the file system on your computer. It allows you to perform file I/O operations in both synchronous and asynchronous ways.
+
+~ Remember know about the flow of program which line is execute. Sync/Async
+
+
+******------------------------ Chapter Notes End Here --------------------------------*****

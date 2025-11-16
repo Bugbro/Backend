@@ -1,0 +1,10 @@
+Modules : means that we break our code in smaller part arrange it and then use it by import/export logic.
+          This helps code to arrrange in good manner, neat code and understanable. 
+          It also Helps to build MVC architecture.
+
+          Now to import module we use require method (common js) and import (ES Modules).
+
+          1.) Common JS : In this we use require for imports and module.exports for exports. It is Synchronous
+                Access it . (dot) or destructure it initially.
+
+          2.) ESM : In this we use import and export statement. Note projects with "type": "module". It is Async.

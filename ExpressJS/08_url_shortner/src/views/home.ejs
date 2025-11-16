@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Text:wght@200..700&display=swap" rel="stylesheet">
+    <style>
+        *{
+           font-family: "Stack Sans Text", sans-serif;
+            font-optical-sizing: auto;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello from server.00</h1>
+    <form action="/url" method="POST">
+        <label for="url">Enter Your Original URL</label>
+        <input type="text" name="url" placeholder="Paste your URL"> <!--  name is the data which comes in req.body -->
+        <button type="submit">Generate</button>
+    </form>
+    
+    <% if (locals.generateShortId) { %>
+     <p>Your Generated Links : http://localhost:8000/url/<%= generateShortId %></p>
+    <% } %>
+    <% if (locals.allUrls) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr. No.</th>
+                    <th>URL</th>
+                    <th>Short ID</th>
+                    <th>Visit Clicks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% allUrls.forEach((element, index) => { %>
+                    <tr>
+                        <td><%= index + 1  %></td>
+                        <td><%= allUrls.redirectedUrl  %></td>
+                        <td><%= allUrls.shortId  %></td>
+                        <td><%= allUrls.visitHistory.length  %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+    
+</body>
+</html>
